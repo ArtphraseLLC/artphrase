@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artphrase</title>
+<style>
+  :root{
+    --ink:#1b1b1b; --muted:#7a756c; --rule:#e7e3db; --bg:#fbfaf6; --link:#3a5a8c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;line-height:1.65;}
+  .wrap{max-width:620px;margin:0 auto;padding:56px 26px 40px;}
+
+  header.site{text-align:center;margin-bottom:48px;}
+  .mark img{width:70px;height:auto;display:block;margin:0 auto 10px;}
+  .wordmark{font-size:1.45rem;letter-spacing:.07em;}
+  .wordmark a{color:var(--ink);text-decoration:none;cursor:pointer;}
+  .subtag{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.68rem;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:9px;}
+  nav.site{margin-top:24px;font-family:-apple-system,Helvetica,Arial,sans-serif;
+    font-size:.78rem;letter-spacing:.05em;}
+  nav.site a{color:var(--muted);text-decoration:none;margin:0 11px;cursor:pointer;
+    padding-bottom:3px;border-bottom:1px solid transparent;}
+  nav.site a:hover{color:var(--ink);}
+  nav.site a.active{color:var(--ink);border-bottom-color:var(--ink);}
+
+  main section{display:none;}
+  main section.active{display:block;animation:fade .28s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  p{margin:0 0 18px;}
+  a{color:var(--link);}
+
+  .author-name{font-size:1.8rem;text-align:center;margin:6px 0 26px;letter-spacing:.01em;}
+
+  .work-title{text-align:center;font-size:2.05rem;font-weight:normal;margin:8px 0 0;line-height:1.2;}
+  .work-rule{width:86px;height:1px;background:var(--muted);margin:15px auto;}
+  .work-byline{text-align:center;font-family:-apple-system,Helvetica,Arial,sans-serif;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:36px;}
+
+  h2{font-family:-apple-system,Helvetica,Arial,sans-serif;text-transform:uppercase;
+    font-size:.72rem;letter-spacing:.18em;font-weight:300;color:var(--muted);margin:0 0 20px;}
+
+  footer.site{max-width:620px;margin:0 auto;padding:20px 26px 90px;
+    border-top:1px solid var(--rule);
+    font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;
+    letter-spacing:.04em;color:var(--muted);text-align:center;}
+  footer.site a{color:var(--muted);text-decoration:none;margin:0 5px;}
+  footer.site a:hover{color:var(--ink);}
+  .fineprint{margin-top:10px;letter-spacing:.06em;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <span class="mark">
+        <img src="CEREUS.png" alt="" onerror="this.style.display='none'">
+      </span>
+      <div class="wordmark"><a data-go="author">Artphrase</a></div>
+      <div class="subtag">Independent Digital Publishing</div>
+      <nav class="site">
+        <a data-go="author" class="active">The Author</a>
+        <a data-go="work">The Work</a>
+        <a data-go="imprint">The Imprint</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="author" class="active">
+        <div class="author-name">AA Fraser</div>
+        <p>AA Fraser writes and illustrates their own work, by hand. They publish through Artphrase, their own imprint. They believe love is the guiding principle, and the work is the view.</p>
+      </section>
+
+      <section id="work">
+        <h1 class="work-title">Love is a Gypsy Child</h1>
+        <div class="work-rule"></div>
+        <div class="work-byline">AA Fraser</div>
+        <h2>The Container</h2>
+        <p><em>Love is a Gypsy Child</em> is a personal artwork more than 12 years in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; (what else to call it?), written in TextEdit and illustrated in Photoshop by one person living on uncomfortably little sleep. The finished frames are presented within a purpose-built iOS app. Every aspect is chosen, composed, and authored &mdash; including durations between frames &mdash; creating (I hope) a new experience at the intersection of comics, animation, and poetry &hellip; a kind of visual music.</p>
+        <h2>The Story</h2>
+        <p>Jenni is a human girl living on the 9th floor of the Kenelsworth, Central Park West, New York City, New York, United States of America, Earth, etc. and so on, alongside a menagerie of human and non-human kin. When her grandmother Vera arrives from across the water, the family throws a welcome party, and a web of strange connections begins to unfold.</p>
+      </section>
+
+      <section id="imprint">
+        <h2>The Imprint</h2>
+        <p>Artphrase LLC is an independent publisher. The company develops and publishes original works of fiction for iOS, presenting written narrative and original illustration together within a single application.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site">
+    <a href="privacy.html">Privacy</a> &middot;
+    <a href="support.html">Support</a> &middot;
+    <a href="mailto:artphrase@proton.me">artphrase@proton.me</a>
+    <div class="fineprint">&copy; 2026 Artphrase LLC</div>
+  </footer>
+
+  <script>
+    function go(id){
+      var secs = document.querySelectorAll('main section');
+      for(var i=0;i<secs.length;i++){ secs[i].classList.remove('active'); }
+      var el = document.getElementById(id);
+      if(el){ el.classList.add('active'); }
+      var navs = document.querySelectorAll('nav.site a');
+      for(var j=0;j<navs.length;j++){
+        navs[j].classList.toggle('active', navs[j].getAttribute('data-go')===id);
+      }
+      window.scrollTo(0,0);
+    }
+    var links = document.querySelectorAll('[data-go]');
+    for(var k=0;k<links.length;k++){
+      links[k].addEventListener('click', function(e){
+        e.preventDefault(); go(this.getAttribute('data-go'));
+      });
+    }
+  </script>
+</body>
+</html>

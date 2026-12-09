@@ -95,7 +95,7 @@ h1.page + .empty{margin-top:calc(10px - var(--gap));margin-bottom:var(--gap);
 .portrait{margin:0 auto;max-width:260px;background:#fff;border:2px solid var(--ink);}
 .portrait img{display:block;width:100%;height:auto;transition:opacity .2s linear;}
 .signup h2{margin-top:var(--gap);}
-.portrait-caption{text-align:center;color:var(--muted);font-size:.6375rem;margin:12px 0 var(--gap);}
+.portrait-caption{text-align:center;color:var(--muted);font-size:.85rem;font-family:Georgia,"Times New Roman",serif;margin:12px 0 var(--gap);}
 /* Act list: a small sans-serif table, left-aligned; the hyphens line up */
 .acts{border-collapse:collapse;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.85rem;line-height:1.6;margin:0 0 18px;}
 .acts td{padding:0;vertical-align:baseline;}
@@ -110,3 +110,7 @@ h1.page + .empty{margin-top:calc(10px - var(--gap));margin-bottom:var(--gap);
 .drawing.row .strip{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;}
 .drawing.row .strip .cell{display:block;flex:none;}
 .drawing.row img{height:clamp(130px,32vw,210px);width:auto;max-width:100%;}
+.center{text-align:center;}
+/* Author email: small grey, like the byline. */
+p.center{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.04em;color:var(--muted);}
+p.center a{color:inherit;}

@@ -57,7 +57,6 @@
         function cycleImages(imgs, pool) {
           /* Every 3 seconds one image fades to white (0.2 s), changes, and fades back in (0.2 s). */
           if (pool.length <= imgs.length) return;
-          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           var last = -1;
           function plan() {
             var k;
@@ -105,11 +104,11 @@
 
       <h2>The Schedule</h2>
       <table class="acts" id="acts">
-        <tr><td><span class="act">Act I</span></td><td class="dash">-</td><td>published, Aug 2026</td></tr>
-        <tr><td><span class="act">Act II</span></td><td class="dash">-</td><td>published, Dec 2026</td></tr>
-        <tr><td><span class="act">Act III</span></td><td class="dash">-</td><td>COMING SOON-ish (this one&rsquo;s long, give me time)</td></tr>
-        <tr><td><span class="act">Act IV</span></td><td class="dash">-</td><td>to follow</td></tr>
-        <tr><td><span class="act">Act V</span></td><td class="dash">-</td><td>to follow</td></tr>
+        <tr><td><span class="act">Act&nbsp;I</span></td><td class="dash">-</td><td>published, Aug 2026</td></tr>
+        <tr><td><span class="act">Act&nbsp;II</span></td><td class="dash">-</td><td>published, Dec 2026</td></tr>
+        <tr><td><span class="act">Act&nbsp;III</span></td><td class="dash">-</td><td>COMING SOON-ish (this one&rsquo;s long, give me time)</td></tr>
+        <tr><td><span class="act">Act&nbsp;IV</span></td><td class="dash">-</td><td>to follow</td></tr>
+        <tr><td><span class="act">Act&nbsp;V</span></td><td class="dash">-</td><td>to follow</td></tr>
       </table>
       <script>
         /* Make the space after each hyphen equal the space between "Act V" and its hyphen. */

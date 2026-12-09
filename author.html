@@ -48,7 +48,6 @@
         function cycleImages(imgs, pool, onChange) {
           /* Every 3 seconds one image fades to white (0.2 s), changes, and fades back in (0.2 s). */
           if (pool.length <= imgs.length) return;
-          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           var last = -1;
           function plan() {
             var k;

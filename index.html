@@ -7,6 +7,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6782169055">
 <title>Love is a Gypsy Child</title>
+<meta name="description" content="Love is a Gypsy Child is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; in five acts, written and illustrated by hand, and delivered as an iOS App.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Love is a Gypsy Child">
+<meta property="og:title" content="Love is a Gypsy Child">
+<meta property="og:description" content="Love is a Gypsy Child is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; in five acts, written and illustrated by hand, and delivered as an iOS App.">
+<meta property="og:url" content="https://artphrase.net/">
+<meta property="og:image" content="https://artphrase.net/screens/srn01.jpg">
+<meta property="og:image:width" content="540">
+<meta property="og:image:height" content="960">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -16,8 +28,8 @@
       <nav class="site">
         <a href="index.html" class="active">Love is a Gypsy Child</a>
         <a href="author.html">Author</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="news.html">News</a>
+        <a href="pictures.html">Pictures</a>
+        <a href="words.html">Words</a>
       </nav>
     </header>
 
@@ -58,6 +70,15 @@
           /* Every 3 seconds one image fades to white (0.2 s), changes, and fades back in (0.2 s). */
           if (pool.length <= imgs.length) return;
           var last = -1;
+          function whenVisible(go) {
+            /* Wait while the tab is in the background, so no images load unseen. */
+            if (!document.hidden) return go();
+            document.addEventListener('visibilitychange', function on() {
+              if (document.hidden) return;
+              document.removeEventListener('visibilitychange', on);
+              go();
+            });
+          }
           function plan() {
             var k;
             do { k = Math.floor(Math.random() * imgs.length); } while (imgs.length > 1 && k === last);
@@ -69,9 +90,9 @@
             var next = choices[Math.floor(Math.random() * choices.length)];
             var pre = new Image();
             pre.src = next; /* load during the hold */
-            setTimeout(function () {
+            setTimeout(function () { whenVisible(function () {
               if (pre.complete && pre.naturalWidth) swap(); else { pre.onload = swap; pre.onerror = plan; }
-            }, 3000);
+            }); }, 3000);
             function swap() {
               var im = imgs[k];
               im.style.opacity = 0;
@@ -97,18 +118,18 @@
         else findLocal('screens/srn', startScreens);
       </script>
 
-      <h2>The Container</h2>
+      <h2 class="a">The Container</h2>
       <p><em>Love is a Gypsy Child</em> is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; in five acts, written and illustrated by hand, and delivered as an iOS App.</p>
-      <h2>The Story</h2>
-      <p>Jenni is a young girl who sees in her own way, living in an apartment on Central Park West, alongside a menagerie of human and non-human kin. When her grandmother Vera arrives from across the water, the family throws a welcome party, and a web of strange connections begins to unfold.</p>
+      <h2 class="l">The Story</h2>
+      <p>Jenni is a young girl who sees the world her own way, living in an apartment on Central Park West, alongside a menagerie of human and non-human kin. When her grandmother Vera arrives from across the water, the family throws a welcome party, and a web of strange connections begins to unfold.</p>
 
-      <h2>The Schedule</h2>
+      <h2 class="i">The Schedule</h2>
       <table class="acts" id="acts">
         <tr><td><span class="act">Act&nbsp;I</span></td><td class="dash">-</td><td>published, Aug 2026</td></tr>
         <tr><td><span class="act">Act&nbsp;II</span></td><td class="dash">-</td><td>published, Dec 2026</td></tr>
-        <tr><td><span class="act">Act&nbsp;III</span></td><td class="dash">-</td><td>COMING SOON-ish (this one&rsquo;s long, give me time)</td></tr>
-        <tr><td><span class="act">Act&nbsp;IV</span></td><td class="dash">-</td><td>to follow</td></tr>
-        <tr><td><span class="act">Act&nbsp;V</span></td><td class="dash">-</td><td>to follow</td></tr>
+        <tr><td><span class="act">Act&nbsp;III</span></td><td class="dash">-</td><td>COMING SOON-ish (this one&rsquo;s long)</td></tr>
+        <tr class="later"><td><span class="act">Act&nbsp;IV</span></td><td class="dash">-</td><td>to follow</td></tr>
+        <tr class="later"><td><span class="act">Act&nbsp;V</span></td><td class="dash">-</td><td>to follow</td></tr>
       </table>
       <script>
         /* Make the space after each hyphen equal the space between "Act V" and its hyphen. */
@@ -128,7 +149,7 @@
 
       <!-- EMAIL SIGN-UP (Buttondown, username aafraser) -->
       <section class="signup">
-        <h2>Announcements</h2>
+        <h2 class="v">Announcements</h2>
         <p>Sign up for the occasional new-content notification from the author. Your info will not be shared or sold. Unsubscribe any time.</p>
         <form action="https://buttondown.com/api/emails/embed-subscribe/aafraser" method="post"
               onsubmit="return this.website.value===''">

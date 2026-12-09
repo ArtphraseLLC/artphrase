@@ -1,0 +1,156 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6782169055">
+<title>Pictures &mdash; AA Fraser</title>
+<meta name="description" content="Love is a Gypsy Child is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; in five acts, written and illustrated by hand, and delivered as an iOS App.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Love is a Gypsy Child">
+<meta property="og:title" content="Pictures &mdash; Love is a Gypsy Child">
+<meta property="og:description" content="Love is a Gypsy Child is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; in five acts, written and illustrated by hand, and delivered as an iOS App.">
+<meta property="og:url" content="https://artphrase.net/pictures.html">
+<meta property="og:image" content="https://artphrase.net/screens/srn01.jpg">
+<meta property="og:image:width" content="540">
+<meta property="og:image:height" content="960">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a href="index.html"><img class="mark" src="CEREUS.png" width="70" height="70" alt="" onerror="this.style.display='none'"></a>
+      <nav class="site">
+        <a href="index.html">Love is a Gypsy Child</a>
+        <a href="author.html">Author</a>
+        <a href="pictures.html" class="active">Pictures</a>
+        <a href="words.html">Words</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page">Pictures</h1>
+      <p class="empty">by the hand of the artist.</p>
+
+      <!-- SECTIONS build themselves from the image folders, newest (highest number) first.
+           gallery/backgrounds/bg01.jpg, bg02.jpg ...   -> Backgrounds
+           gallery/figures/fig01.jpg, fig02.jpg ...     -> Figures
+           gallery/concepts/con01.jpg, con02.jpg ...    -> Early Concepts
+           Any shape: panoramas, tall figures, anything. About 1600 pixels on the long side (up to about 3200 for ultrawide panoramas, so they hold up when opened full size); exiftool -all= first. Number without gaps.
+           A section stays hidden until its folder has an image.
+           Captions are optional: add a line to CAPTIONS below, e.g.  'bg01': 'The kitchen, Central Park West.'  -->
+      <section class="gal" id="g-bg" hidden><h2 class="a">Backgrounds</h2><div class="feed"></div></section>
+      <section class="gal" id="g-fig" hidden><h2 class="l">Figures</h2><div class="feed"></div></section>
+      <section class="gal" id="g-con" hidden><h2 class="i">Early Concepts</h2><div class="feed"></div></section>
+
+      <script>var GAL = {
+        bg: [{% for f in site.static_files %}{% if f.path contains '/gallery/backgrounds/bg' and f.extname == '.jpg' %}"{{ f.path }}",{% endif %}{% endfor %}],
+        fig: [{% for f in site.static_files %}{% if f.path contains '/gallery/figures/fig' and f.extname == '.jpg' %}"{{ f.path }}",{% endif %}{% endfor %}],
+        con: [{% for f in site.static_files %}{% if f.path contains '/gallery/concepts/con' and f.extname == '.jpg' %}"{{ f.path }}",{% endif %}{% endfor %}]
+      };</script>
+      <script>
+        var CAPTIONS = {
+          'bg01': 'Background, Max&rsquo;s Market',
+          'con01': 'Jenni, early concept work',
+          'con02': 'Jenni, early concept work',
+          'con03': 'Jenni, early concept work',
+          'con04': 'Jenni, early concept work',
+          'con05': 'Jenni, early concept work',
+          'con06': 'Cover concepts',
+          'con07': 'Cover concepts',
+          'con08': 'Rachel, early concept work',
+          'con09': 'Rachel, early concept work',
+          'con10': 'Rachel, early concept work',
+          'con11': 'Rachel, early concept work',
+          'con12': 'Donna, early concept work',
+          'con13': 'Donna, early concept work',
+          'con14': 'Donna, early concept work',
+          'con15': 'Robert, early concept work',
+          'con16': 'Robert, early concept work'
+        };
+        function findLocal(prefix, done) {
+          var found = [], n = 1;
+          (function next() {
+            if (n > 999) return done(found);
+            var path = prefix + (n < 10 ? '0' : '') + n + '.jpg', t = new Image();
+            t.onload = function () { found.push(path); n++; next(); };
+            t.onerror = function () { done(found); };
+            t.src = path;
+          })();
+        }
+        function num(p) { var m = p.match(/(\d+)\.jpg$/); return m ? parseInt(m[1], 10) : 0; }
+        function show(id, list) {
+          if (!list.length) return;
+          list = list.slice().sort(function (a, b) { return num(b) - num(a); });
+          var sec = document.getElementById(id), feed = sec.querySelector('.feed');
+          for (var i = 0; i < list.length; i++) {
+            var name = list[i].split('/').pop().replace('.jpg', '');
+            var fig = document.createElement('figure'); fig.className = 'drawing';
+            var img = document.createElement('img'); img.loading = 'lazy'; img.alt = ''; img.src = list[i];
+            fig.appendChild(img); /* no link: tapping does nothing; readers pinch to zoom */
+            if (CAPTIONS[name]) { var cap = document.createElement('figcaption'); cap.innerHTML = CAPTIONS[name]; fig.appendChild(cap); }
+            feed.appendChild(fig);
+          }
+          sec.hidden = false;
+        }
+        /* Early Concepts: one row per subject (images sharing a caption), all drawings one height,
+           drawings left to right in number order; the caption once under the row.
+           Row order is set by ROW_ORDER below. */
+        function showRows(id, list) {
+          if (!list.length) return;
+          var sec = document.getElementById(id), feed = sec.querySelector('.feed');
+          var groups = {}, order = [];
+          list.slice().sort(function (a, b) { return num(a) - num(b); }).forEach(function (p) {
+            var name = p.split('/').pop().replace('.jpg', ''), key = CAPTIONS[name] || name;
+            if (!groups[key]) { groups[key] = []; order.push(key); }
+            groups[key].push(p);
+          });
+          /* Row order: listed captions first, in this order; any other caption after them, newest first. */
+          var ROW_ORDER = ['Jenni, early concept work', 'Rachel, early concept work', 'Donna, early concept work',
+                           'Robert, early concept work', 'Cover concepts'];
+          order.sort(function (a, b) {
+            var ia = ROW_ORDER.indexOf(a), ib = ROW_ORDER.indexOf(b);
+            if (ia < 0) ia = 999; if (ib < 0) ib = 999;
+            if (ia !== ib) return ia - ib;
+            var ga = groups[a], gb = groups[b];
+            return num(gb[gb.length - 1]) - num(ga[ga.length - 1]);
+          });
+          order.forEach(function (key) {
+            var fig = document.createElement('figure'); fig.className = 'drawing row';
+            var strip = document.createElement('div'); strip.className = 'strip';
+            groups[key].forEach(function (p) {
+              var link = document.createElement('span'); link.className = 'cell';
+              var img = document.createElement('img'); img.loading = 'lazy'; img.alt = '';
+              img.src = p; link.appendChild(img); strip.appendChild(link);
+            });
+            fig.appendChild(strip);
+            if (CAPTIONS[groups[key][0].split('/').pop().replace('.jpg', '')]) {
+              var cap = document.createElement('figcaption'); cap.innerHTML = key; fig.appendChild(cap);
+            }
+            feed.appendChild(fig);
+          });
+          sec.hidden = false;
+        }
+        var built = typeof GAL !== 'undefined';
+        var parts = [['g-bg', 'bg', 'gallery/backgrounds/bg'], ['g-fig', 'fig', 'gallery/figures/fig'], ['g-con', 'con', 'gallery/concepts/con']];
+        parts.forEach(function (p) {
+          var fn = p[1] === 'con' ? showRows : show;
+          if (built) fn(p[0], GAL[p[1]]);
+          else findLocal(p[2], function (list) { fn(p[0], list); });
+        });
+      </script>
+    </main>
+  </div>
+
+  <footer class="site">
+    <a href="privacy.html">Privacy</a> &middot;
+    <a href="support.html">Support</a>
+    <div class="fineprint">&copy; 2026 AA Fraser</div>
+  </footer>
+</body>
+</html>

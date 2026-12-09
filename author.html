@@ -6,6 +6,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AA Fraser</title>
+<meta name="description" content="Love is a Gypsy Child is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; in five acts, written and illustrated by hand, and delivered as an iOS App.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Love is a Gypsy Child">
+<meta property="og:title" content="AA Fraser &mdash; Love is a Gypsy Child">
+<meta property="og:description" content="Love is a Gypsy Child is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; in five acts, written and illustrated by hand, and delivered as an iOS App.">
+<meta property="og:url" content="https://artphrase.net/author.html">
+<meta property="og:image" content="https://artphrase.net/screens/srn01.jpg">
+<meta property="og:image:width" content="540">
+<meta property="og:image:height" content="960">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -15,8 +27,8 @@
       <nav class="site">
         <a href="index.html">Love is a Gypsy Child</a>
         <a href="author.html" class="active">Author</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="news.html">News</a>
+        <a href="pictures.html">Pictures</a>
+        <a href="words.html">Words</a>
       </nav>
     </header>
 
@@ -30,7 +42,6 @@
         <img src="portraits/por01.jpg" width="540" height="720" alt="" onerror="this.parentNode.style.display='none'">
       </figure>
       <p class="portrait-caption" id="portrait-caption"></p>
-      <p>I&rsquo;m an artist.</p>
       <script>var PORTRAITS = [{% for f in site.static_files %}{% if f.path contains '/portraits/por' and f.extname == '.jpg' %}"{{ f.path }}",{% endif %}{% endfor %}];</script>
       <script>
         function findLocal(prefix, done) {
@@ -49,6 +60,15 @@
           /* Every 3 seconds one image fades to white (0.2 s), changes, and fades back in (0.2 s). */
           if (pool.length <= imgs.length) return;
           var last = -1;
+          function whenVisible(go) {
+            /* Wait while the tab is in the background, so no images load unseen. */
+            if (!document.hidden) return go();
+            document.addEventListener('visibilitychange', function on() {
+              if (document.hidden) return;
+              document.removeEventListener('visibilitychange', on);
+              go();
+            });
+          }
           function plan() {
             var k;
             do { k = Math.floor(Math.random() * imgs.length); } while (imgs.length > 1 && k === last);
@@ -60,9 +80,9 @@
             var next = choices[Math.floor(Math.random() * choices.length)];
             var pre = new Image();
             pre.src = next; /* load during the hold */
-            setTimeout(function () {
+            setTimeout(function () { whenVisible(function () {
               if (pre.complete && pre.naturalWidth) swap(); else { pre.onload = swap; pre.onerror = plan; }
-            }, 3000);
+            }); }, 3000);
             function swap() {
               var im = imgs[k];
               im.style.opacity = 0;

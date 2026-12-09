@@ -72,7 +72,7 @@ footer.site a:hover{color:var(--ink);}
   font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);}
 .empty{color:var(--muted);text-align:center;}
 /* A page's intro line sits as close under its title as a post's text under its date (10px). */
-h1.page + .empty{margin-top:calc(10px - var(--gap));
+h1.page + .empty{margin-top:calc(10px - var(--gap));margin-bottom:var(--gap);
   /* styled like the home byline's "written and illustrated by" */
   font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.06em;line-height:1.3;}
 

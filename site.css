@@ -23,11 +23,11 @@ nav.site a.active{color:var(--ink);border-bottom-color:var(--ink);}
 
 /* Page titles and section labels */
 .work-title,h1{text-align:center;font-size:2.05rem;font-weight:normal;margin:0;line-height:1.2;}
-.work-title{text-shadow:1px 1px 1px rgba(0,0,0,.35);}
+.work-title,h1.page{text-shadow:1px 1px 1px rgba(0,0,0,.35);}
 .work-byline{text-align:center;font-family:-apple-system,Helvetica,Arial,sans-serif;
   font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:11px 0 var(--gap);line-height:1.3;}
 .work-byline .by{display:block;text-transform:none;letter-spacing:.06em;margin-bottom:0;}
-h1.page{font-size:1.6rem;margin:0 0 var(--gap);}
+h1.page{margin:0 0 var(--gap);} /* same size and shadow as the home title */
 h2{font-family:-apple-system,Helvetica,Arial,sans-serif;text-transform:uppercase;
   font-size:.72rem;letter-spacing:.18em;font-weight:700;color:var(--muted);margin:var(--gap) 0 12px;}
 /* Section labels take the colours of "alive" (frame 12_018; yellow darkened to #b09a00 to read on cream), in page order: class a, l, i, v, e, then repeat. */
@@ -72,7 +72,9 @@ footer.site a:hover{color:var(--ink);}
   font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);}
 .empty{color:var(--muted);text-align:center;}
 /* A page's intro line sits as close under its title as a post's text under its date (10px). */
-h1.page + .empty{margin-top:calc(10px - var(--gap));}
+h1.page + .empty{margin-top:calc(10px - var(--gap));
+  /* styled like the home byline's "written and illustrated by" */
+  font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.06em;line-height:1.3;}
 
 /* Email sign-up */
 .signup{margin:var(--gap) 0 0;padding:0;}

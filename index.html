@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +16,7 @@
       <nav class="site">
         <a href="index.html" class="active">Love is a Gypsy Child</a>
         <a href="author.html">Author</a>
+        <a href="gallery.html">Gallery</a>
         <a href="news.html">News</a>
       </nav>
     </header>
@@ -28,18 +31,124 @@
         </a>
       </div>
 
-      <h2>The Container</h2>
-      <p><em>Love is a Gypsy Child</em> is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; written and illustrated by hand, and delivered as an iOS App.</p>
+      <!-- SCREENSHOTS: three shown at random from every srn file in the "screens" folder;
+           every 3 seconds one fades to white and changes. Needs four or more images to change.
+           Add 9:16 frames from Acts I-II as screens/srn01.jpg, srn02.jpg and so on (exiftool -all= first).
+           GitHub finds them automatically when it publishes; nothing to count or edit. -->
+      <div class="screens" id="screens">
+        <figure><img src="screens/srn01.jpg" width="1080" height="1920" alt="A frame from the book" onerror="this.parentNode.style.display='none'"></figure>
+        <figure><img src="screens/srn02.jpg" width="1080" height="1920" alt="A frame from the book" onerror="this.parentNode.style.display='none'"></figure>
+        <figure><img src="screens/srn03.jpg" width="1080" height="1920" alt="A frame from the book" onerror="this.parentNode.style.display='none'"></figure>
+      </div>
+      <script>var SHOTS = [{% for f in site.static_files %}{% if f.path contains '/screens/srn' and f.extname == '.jpg' %}"{{ f.path }}",{% endif %}{% endfor %}];</script>
+      <script>
+        function findLocal(prefix, done) {
+          /* Opened from the hard drive: GitHub has not listed the files, so count them by trying
+             prefix01.jpg, prefix02.jpg ... until one is missing. Numbers must have no gaps. */
+          var found = [], n = 1;
+          (function next() {
+            if (n > 999) return done(found);
+            var path = prefix + (n < 10 ? '0' : '') + n + '.jpg', t = new Image();
+            t.onload = function () { found.push(path); n++; next(); };
+            t.onerror = function () { done(found); };
+            t.src = path;
+          })();
+        }
+        function cycleImages(imgs, pool) {
+          /* Every 3 seconds one image fades to white (0.2 s), changes, and fades back in (0.2 s). */
+          if (pool.length <= imgs.length) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var last = -1;
+          function plan() {
+            var k;
+            do { k = Math.floor(Math.random() * imgs.length); } while (imgs.length > 1 && k === last);
+            last = k;
+            var shown = [];
+            for (var i = 0; i < imgs.length; i++) shown.push(imgs[i].getAttribute('src'));
+            var choices = [];
+            for (i = 0; i < pool.length; i++) if (shown.indexOf(pool[i]) < 0) choices.push(pool[i]);
+            var next = choices[Math.floor(Math.random() * choices.length)];
+            var pre = new Image();
+            pre.src = next; /* load during the hold */
+            setTimeout(function () {
+              if (pre.complete && pre.naturalWidth) swap(); else { pre.onload = swap; pre.onerror = plan; }
+            }, 3000);
+            function swap() {
+              var im = imgs[k];
+              im.style.opacity = 0;
+              setTimeout(function () { im.src = next; im.style.opacity = 1; setTimeout(plan, 200); }, 200);
+            }
+          }
+          plan();
+        }
+        function startScreens(list) {
+          if (!list.length) return;
+          var a = list.slice(), i;
+          for (i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+          var imgs = document.getElementById('screens').getElementsByTagName('img');
+          for (i = 0; i < imgs.length; i++) {
+            if (i < a.length) { imgs[i].parentNode.style.display = ''; imgs[i].src = a[i]; }
+            else imgs[i].parentNode.style.display = 'none';
+          }
+          var live = [];
+          for (i = 0; i < imgs.length && i < a.length; i++) live.push(imgs[i]);
+          cycleImages(live, list);
+        }
+        if (typeof SHOTS !== 'undefined' && SHOTS.length) startScreens(SHOTS);
+        else findLocal('screens/srn', startScreens);
+      </script>
 
+      <h2>The Container</h2>
+      <p><em>Love is a Gypsy Child</em> is a personal artwork more than a decade in the making: a 6,119-frame &ldquo;cinematic novel&rdquo; in five acts, written and illustrated by hand, and delivered as an iOS App.</p>
       <h2>The Story</h2>
       <p>Jenni is a young girl who sees in her own way, living in an apartment on Central Park West, alongside a menagerie of human and non-human kin. When her grandmother Vera arrives from across the water, the family throws a welcome party, and a web of strange connections begins to unfold.</p>
+
+      <h2>The Schedule</h2>
+      <table class="acts" id="acts">
+        <tr><td><span class="act">Act I</span></td><td class="dash">-</td><td>published, Aug 2026</td></tr>
+        <tr><td><span class="act">Act II</span></td><td class="dash">-</td><td>published, Dec 2026</td></tr>
+        <tr><td><span class="act">Act III</span></td><td class="dash">-</td><td>COMING SOON-ish (this one&rsquo;s long, give me time)</td></tr>
+        <tr><td><span class="act">Act IV</span></td><td class="dash">-</td><td>to follow</td></tr>
+        <tr><td><span class="act">Act V</span></td><td class="dash">-</td><td>to follow</td></tr>
+      </table>
+      <script>
+        /* Make the space after each hyphen equal the space between "Act V" and its hyphen. */
+        (function () {
+          function fit() {
+            var box = document.getElementById('acts');
+            var acts = box.querySelectorAll('.act'), dashes = box.querySelectorAll('.dash');
+            var last = acts[acts.length - 1];
+            var range = document.createRange(); range.selectNodeContents(dashes[0]);
+            var gap = range.getBoundingClientRect().left - last.getBoundingClientRect().right;
+            for (var i = 0; i < dashes.length; i++) dashes[i].style.paddingRight = gap + 'px';
+          }
+          fit();
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        })();
+      </script>
+
+      <!-- EMAIL SIGN-UP (Buttondown, username aafraser) -->
+      <section class="signup">
+        <h2>Announcements</h2>
+        <p>Sign up for the occasional new-content notification from the author. Your info will not be shared or sold. Unsubscribe any time.</p>
+        <form action="https://buttondown.com/api/emails/embed-subscribe/aafraser" method="post"
+              onsubmit="return this.website.value===''">
+          <div class="row">
+            <label for="email" class="hp">Email</label>
+            <input type="email" name="email" id="email" placeholder="your email" required autocomplete="email">
+            <button type="submit">Sign up</button>
+          </div>
+          <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="embed" value="1">
+        </form>
+      </section>
     </main>
   </div>
 
   <footer class="site">
     <a href="privacy.html">Privacy</a> &middot;
     <a href="support.html">Support</a>
-    <div class="fineprint">Copyright 2026 AA Fraser</div>
+    <div class="fineprint">&copy; 2026 AA Fraser</div>
   </footer>
 </body>
 </html>

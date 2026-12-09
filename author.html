@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,21 +15,91 @@
       <nav class="site">
         <a href="index.html">Love is a Gypsy Child</a>
         <a href="author.html" class="active">Author</a>
+        <a href="gallery.html">Gallery</a>
         <a href="news.html">News</a>
       </nav>
     </header>
 
     <main>
       <h1 class="page">AA Fraser</h1>
-      <p>AA Fraser writes and illustrates by hand, and publishes through Artphrase.</p>
-      <p>Artphrase LLC is an independent publisher.</p>
+      <!-- SELF-PORTRAIT: one shown at random from every por file in the "portraits" folder;
+           every 3 seconds it fades to white and changes. Needs two or more portraits to change.
+           Add portraits as portraits/por01.jpg, por02.jpg ... up to por999.jpg (any shape, 3:4 usual, about 540 x 720 pixels; exiftool -all= first).
+           GitHub finds them automatically when it publishes; nothing to count or edit. -->
+      <figure class="portrait" id="portrait">
+        <img src="portraits/por01.jpg" width="540" height="720" alt="" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p class="portrait-caption" id="portrait-caption"></p>
+      <p>I&rsquo;m an artist.</p>
+      <script>var PORTRAITS = [{% for f in site.static_files %}{% if f.path contains '/portraits/por' and f.extname == '.jpg' %}"{{ f.path }}",{% endif %}{% endfor %}];</script>
+      <script>
+        function findLocal(prefix, done) {
+          /* Opened from the hard drive: GitHub has not listed the files, so count them by trying
+             prefix01.jpg, prefix02.jpg ... until one is missing. Numbers must have no gaps. */
+          var found = [], n = 1;
+          (function next() {
+            if (n > 999) return done(found);
+            var path = prefix + (n < 10 ? '0' : '') + n + '.jpg', t = new Image();
+            t.onload = function () { found.push(path); n++; next(); };
+            t.onerror = function () { done(found); };
+            t.src = path;
+          })();
+        }
+        function cycleImages(imgs, pool, onChange) {
+          /* Every 3 seconds one image fades to white (0.2 s), changes, and fades back in (0.2 s). */
+          if (pool.length <= imgs.length) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var last = -1;
+          function plan() {
+            var k;
+            do { k = Math.floor(Math.random() * imgs.length); } while (imgs.length > 1 && k === last);
+            last = k;
+            var shown = [];
+            for (var i = 0; i < imgs.length; i++) shown.push(imgs[i].getAttribute('src'));
+            var choices = [];
+            for (i = 0; i < pool.length; i++) if (shown.indexOf(pool[i]) < 0) choices.push(pool[i]);
+            var next = choices[Math.floor(Math.random() * choices.length)];
+            var pre = new Image();
+            pre.src = next; /* load during the hold */
+            setTimeout(function () {
+              if (pre.complete && pre.naturalWidth) swap(); else { pre.onload = swap; pre.onerror = plan; }
+            }, 3000);
+            function swap() {
+              var im = imgs[k];
+              im.style.opacity = 0;
+              setTimeout(function () { im.src = next; if (onChange) onChange(next); im.style.opacity = 1; setTimeout(plan, 200); }, 200);
+            }
+          }
+          plan();
+        }
+        /* One caption per portrait, by file name. A portrait with no caption here shows none. */
+        var CAPTIONS = {
+          'por01': 'Self-portrait, ink and pencils on paper, 2026.'
+        };
+        function showCaption(path) {
+          var name = path.split('/').pop().replace('.jpg', '');
+          document.getElementById('portrait-caption').innerHTML = CAPTIONS[name] || '';
+        }
+        showCaption('portraits/por01.jpg');
+        function startPortrait(list) {
+          if (!list.length) return;
+          var img = document.getElementById('portrait').getElementsByTagName('img')[0];
+          img.parentNode.style.display = '';
+          img.src = list[Math.floor(Math.random() * list.length)];
+          showCaption(img.getAttribute('src'));
+          cycleImages([img], list, showCaption);
+        }
+        if (typeof PORTRAITS !== 'undefined' && PORTRAITS.length) startPortrait(PORTRAITS);
+        else findLocal('portraits/por', startPortrait);
+      </script>
+      <p>Email: <a href="mailto:aafraser@artphrase.net">aafraser@artphrase.net</a></p>
     </main>
   </div>
 
   <footer class="site">
     <a href="privacy.html">Privacy</a> &middot;
     <a href="support.html">Support</a>
-    <div class="fineprint">Copyright 2026 AA Fraser</div>
+    <div class="fineprint">&copy; 2026 AA Fraser</div>
   </footer>
 </body>
 </html>

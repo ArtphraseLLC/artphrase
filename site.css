@@ -26,26 +26,66 @@ nav.site a.active{color:var(--ink);border-bottom-color:var(--ink);}
 .work-byline{text-align:center;font-family:-apple-system,Helvetica,Arial,sans-serif;
   font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:11px 0 var(--gap);line-height:1.3;}
 .work-byline .by{display:block;text-transform:none;letter-spacing:.06em;margin-bottom:0;}
-h1.page{font-size:1.6rem;margin:0 0 32px;}
+h1.page{font-size:1.6rem;margin:0 0 var(--gap);}
 h2{font-family:-apple-system,Helvetica,Arial,sans-serif;text-transform:uppercase;
-  font-size:.72rem;letter-spacing:.18em;font-weight:300;color:var(--muted);margin:32px 0 12px;}
+  font-size:.72rem;letter-spacing:.18em;font-weight:300;color:var(--muted);margin:var(--gap) 0 12px;}
 
 /* App Store badge */
 .badge{text-align:center;margin:0 0 var(--gap);}
 .badge img{display:block;height:44px;width:auto;margin:0 auto;}
 
 /* News entries */
-.post{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--rule);}
+.post{padding:0 0 var(--gap);margin:0 0 var(--gap);border-bottom:1px solid var(--rule);}
 .post time{display:block;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;
   letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
 .post .badge{text-align:left;margin:4px 0 0;}
 .post .badge img{margin:0;}
 
 /* Footer */
-footer.site{max-width:620px;margin:0 auto;padding:20px 26px 90px;
+footer.site{max-width:620px;margin:0 auto;padding:calc(var(--gap) - 3px) 26px 90px;
   border-top:1px solid var(--rule);
   font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;
   letter-spacing:.04em;color:var(--muted);text-align:center;}
 footer.site a{color:var(--muted);text-decoration:none;margin:0 5px;}
 footer.site a:hover{color:var(--ink);}
 .fineprint{margin-top:10px;letter-spacing:.06em;}
+
+/* Screenshots of the book (home page) */
+.screens{display:flex;gap:12px;margin:0 0 var(--gap);}
+.screens figure{margin:0;flex:0 0 calc((100% - 24px)/3);background:#fff;border:1px solid var(--ink);}
+.screens img{display:block;width:100%;height:auto;transition:opacity .2s linear;}
+
+/* Gallery feed, newest first */
+.drawing{margin:0 0 var(--gap);}
+.drawing img{display:block;width:100%;height:auto;}
+.drawing figcaption{margin-top:10px;font-family:-apple-system,Helvetica,Arial,sans-serif;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.drawing figcaption span{display:block;margin-top:4px;font-family:Georgia,"Times New Roman",serif;
+  font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);}
+.empty{color:var(--muted);text-align:center;}
+
+/* Email sign-up */
+.signup{margin:var(--gap) 0 0;padding:0;}
+.signup p{font-size:.95rem;}
+.signup .row{display:flex;gap:8px;}
+.signup input[type=email]{flex:1;min-width:0;font:inherit;font-size:1rem;padding:10px 12px;
+  border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:3px;}
+.signup button{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.8rem;
+  letter-spacing:.08em;padding:10px 16px;border:1px solid var(--ink);background:var(--ink);
+  color:var(--bg);border-radius:3px;cursor:pointer;}
+.signup .small{font-size:.8rem;color:var(--muted);margin:10px 0 0;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+/* Keep the four menu items on one line on phones */
+@media (max-width:430px){nav.site{font-size:.72rem;letter-spacing:.02em;}nav.site a{margin:0 5px;}}
+
+/* Author self-portrait, chosen at random from a pool */
+.portrait{margin:0 auto;max-width:260px;background:#fff;border:2px solid var(--ink);}
+.portrait img{display:block;width:100%;height:auto;transition:opacity .2s linear;}
+.signup h2{margin-top:var(--gap);}
+.portrait-caption{text-align:center;color:var(--muted);font-size:.6375rem;margin:12px 0 var(--gap);}
+/* Act list: a small sans-serif table, left-aligned; the hyphens line up */
+.acts{border-collapse:collapse;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.85rem;line-height:1.6;margin:0 0 18px;}
+.acts td{padding:0;vertical-align:baseline;}
+.acts .dash{padding-left:.6em;padding-right:.95em;}
+.post:last-of-type{border-bottom:none;padding-bottom:0;margin-bottom:0;}

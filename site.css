@@ -95,7 +95,7 @@ h1.page + .empty{margin-top:calc(10px - var(--gap));margin-bottom:var(--gap);
 .portrait{margin:0 auto;max-width:260px;background:#fff;border:2px solid var(--ink);}
 .portrait img{display:block;width:100%;height:auto;transition:opacity .2s linear;}
 .signup h2{margin-top:var(--gap);}
-.portrait-caption{text-align:center;color:var(--muted);font-size:.85rem;font-family:Georgia,"Times New Roman",serif;margin:12px 0 var(--gap);}
+.portrait-caption{max-width:260px;margin:10px auto var(--gap);text-align:left;color:var(--muted);font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;line-height:1.45;letter-spacing:.02em;}
 /* Act list: a small sans-serif table, left-aligned; the hyphens line up */
 .acts{border-collapse:collapse;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.85rem;line-height:1.6;margin:0 0 18px;}
 .acts td{padding:0;vertical-align:baseline;}
@@ -114,3 +114,10 @@ h1.page + .empty{margin-top:calc(10px - var(--gap));margin-bottom:var(--gap);
 /* Author email: small grey, like the byline. */
 p.center{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.04em;color:var(--muted);}
 p.center a{color:inherit;}
+
+/* Author page: contact lines and the note beneath them */
+.contacts{display:grid;grid-template-columns:auto auto;justify-content:start;max-width:260px;margin:0 auto;column-gap:10px;row-gap:0;text-align:left;
+  font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.9rem;letter-spacing:.02em;color:var(--ink);line-height:1.4;}
+.contacts a{color:var(--link);}
+#portrait-caption{margin-bottom:28px;}
+p.warning{max-width:260px;margin:28px auto 0;text-align:left;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;line-height:1.45;letter-spacing:.02em;color:var(--muted);}

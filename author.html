@@ -34,7 +34,7 @@
 
     <main>
       <h1 class="page">AA Fraser</h1>
-      <p class="empty">artist / writer</p>
+      <p class="empty">hand-drawer / mind-typist</p>
       <!-- SELF-PORTRAIT: one shown at random from every por file in the "portraits" folder;
            every 3 seconds it fades to white and changes. Needs two or more portraits to change.
            Add portraits as portraits/por01.jpg, por02.jpg ... up to por999.jpg (any shape, 3:4 usual, about 540 x 720 pixels; exiftool -all= first).
@@ -94,7 +94,7 @@
         }
         /* One caption per portrait, by file name. A portrait with no caption here shows none. */
         var CAPTIONS = {
-          'por01': 'Self-portrait, ink and pencils on paper, 2026.'
+          'por01': 'self-portrait, ink&amp;pencil+paper, 2026'
         };
         function showCaption(path) {
           var name = path.split('/').pop().replace('.jpg', '');
@@ -112,7 +112,12 @@
         if (typeof PORTRAITS !== 'undefined' && PORTRAITS.length) startPortrait(PORTRAITS);
         else findLocal('portraits/por', startPortrait);
       </script>
-      <p class="center">Email: <a href="mailto:aafraser@artphrase.net">aafraser@artphrase.net</a></p>
+      <div class="contacts">
+        <span>Email:</span><a href="mailto:aafraser@artphrase.net">aafraser@artphrase.net</a>
+        <span>Bluesky:</span><a href="https://bsky.app/profile/aafraser.artphrase.net" rel="me">@aafraser.artphrase.net</a>
+        <span>Reddit:</span><a href="https://www.reddit.com/user/AA_Fraser" rel="me">u/AA_Fraser</a>
+      </div>
+      <p class="warning">These are the only socials. Any others claiming to be AA Fraser are fake.</p>
     </main>
   </div>
 

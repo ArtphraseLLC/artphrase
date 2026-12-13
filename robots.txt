@@ -1,8 +1,6 @@
-# Search engines and AI search: welcome.
 User-agent: *
 Allow: /
 
-# AI training crawlers: no.
 User-agent: GPTBot
 Disallow: /
 

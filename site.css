@@ -1,7 +1,6 @@
-/* artphrase.net - one stylesheet for every page */
 :root{
   --ink:#1b1b1b; --muted:#7a756c; --rule:#e7e3db; --bg:#fbfaf6; --link:#3a5a8c;
-  --gap:40px; /* the one spacing above the title, above the badge, and below it */
+  --gap:40px; 
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;}
@@ -11,7 +10,6 @@ body{margin:0;background:var(--bg);color:var(--ink);
 p{margin:0 0 18px;}
 a{color:var(--link);}
 
-/* Header: flower, menu */
 header.site{text-align:center;margin-bottom:var(--gap);}
 .mark{width:70px;height:auto;display:block;margin:0 auto 10px;}
 nav.site{margin-top:24px;font-family:-apple-system,Helvetica,Arial,sans-serif;
@@ -21,16 +19,15 @@ nav.site a{color:var(--muted);text-decoration:none;margin:0 10px;
 nav.site a:hover{color:var(--ink);}
 nav.site a.active{color:var(--ink);border-bottom-color:var(--ink);}
 
-/* Page titles and section labels */
 .work-title,h1{text-align:center;font-size:2.05rem;font-weight:normal;margin:0;line-height:1.2;}
 .work-title,h1.page{text-shadow:1px 1px 1px rgba(0,0,0,.35);}
 .work-byline{text-align:center;font-family:-apple-system,Helvetica,Arial,sans-serif;
   font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:11px 0 var(--gap);line-height:1.3;}
 .work-byline .by{display:block;text-transform:none;letter-spacing:.06em;margin-bottom:0;}
-h1.page{margin:0 0 var(--gap);} /* same size and shadow as the home title */
+h1.page{margin:0 0 var(--gap);} 
 h2{font-family:-apple-system,Helvetica,Arial,sans-serif;text-transform:uppercase;
   font-size:.72rem;letter-spacing:.18em;font-weight:700;color:var(--muted);margin:var(--gap) 0 12px;}
-/* Section labels take the colours of "alive" (frame 12_018; yellow darkened to #b09a00 to read on cream), in page order: class a, l, i, v, e, then repeat. */
+
 :root{--a:#00acec;--l:#ec008c;--i:#b09a00;--v:#40ac48;--e:#b09a00;}
 h2.a{color:var(--a);}
 h2.l{color:var(--l);}
@@ -38,18 +35,15 @@ h2.i{color:var(--i);}
 h2.v{color:var(--v);}
 h2.e{color:var(--e);}
 
-/* App Store badge */
 .badge{text-align:center;margin:0 0 var(--gap);}
 .badge img{display:block;height:44px;width:auto;margin:0 auto;}
 
-/* News entries */
 .post{padding:0 0 var(--gap);margin:0 0 var(--gap);border-bottom:1px solid var(--rule);}
 .post time{display:block;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;
   letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
 .post .badge{text-align:left;margin:4px 0 0;}
 .post .badge img{margin:0;}
 
-/* Footer */
 footer.site{max-width:620px;margin:0 auto;padding:calc(var(--gap) - 3px) 26px 90px;
   border-top:1px solid var(--rule);
   font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;
@@ -58,12 +52,10 @@ footer.site a{color:var(--muted);text-decoration:none;margin:0 5px;}
 footer.site a:hover{color:var(--ink);}
 .fineprint{margin-top:10px;letter-spacing:.06em;}
 
-/* Screenshots of the book (home page) */
 .screens{display:flex;gap:12px;margin:0 0 var(--gap);}
 .screens figure{margin:0;flex:0 0 calc((100% - 24px)/3);background:#fff;border:1px solid var(--ink);}
 .screens img{display:block;width:100%;height:auto;transition:opacity .2s linear;}
 
-/* Gallery feed, newest first */
 .drawing{margin:0 0 var(--gap);}
 .drawing img{display:block;width:100%;height:auto;}
 .drawing figcaption{margin-top:10px;font-family:-apple-system,Helvetica,Arial,sans-serif;
@@ -71,12 +63,11 @@ footer.site a:hover{color:var(--ink);}
 .drawing figcaption span{display:block;margin-top:4px;font-family:Georgia,"Times New Roman",serif;
   font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);}
 .empty{color:var(--muted);text-align:center;}
-/* A page's intro line sits as close under its title as a post's text under its date (10px). */
+
 h1.page + .empty{margin-top:calc(10px - var(--gap));margin-bottom:var(--gap);
-  /* styled like the home byline's "written and illustrated by" */
+  
   font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.06em;line-height:1.3;}
 
-/* Email sign-up */
 .signup{margin:var(--gap) 0 0;padding:0;}
 .signup p{font-size:.95rem;}
 .signup .row{display:flex;gap:8px;}
@@ -88,34 +79,31 @@ h1.page + .empty{margin-top:calc(10px - var(--gap));margin-bottom:var(--gap);
 .signup .small{font-size:.8rem;color:var(--muted);margin:10px 0 0;}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 
-/* Keep the four menu items on one line on phones */
 @media (max-width:430px){nav.site{font-size:.72rem;letter-spacing:.02em;}nav.site a{margin:0 5px;}}
 
-/* Author self-portrait, chosen at random from a pool */
 .portrait{margin:0 auto;max-width:260px;background:#fff;border:2px solid var(--ink);}
 .portrait img{display:block;width:100%;height:auto;transition:opacity .2s linear;}
 .signup h2{margin-top:var(--gap);}
 .portrait-caption{max-width:260px;margin:10px auto var(--gap);text-align:left;color:var(--muted);font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.72rem;line-height:1.45;letter-spacing:.02em;}
-/* Act list: a small sans-serif table, left-aligned; the hyphens line up */
+
 .acts{border-collapse:collapse;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.85rem;line-height:1.6;margin:0 0 18px;}
 .acts td{padding:0;vertical-align:baseline;}
-/* Acts not yet begun recede: move class="later" off a row when its act starts. */
+
 .acts tr.later{color:var(--muted);}
 .acts .dash{padding-left:.6em;padding-right:.95em;}
 .post:last-of-type{border-bottom:none;padding-bottom:0;margin-bottom:0;}
 .acts td:first-child,.acts .dash{white-space:nowrap;}
 .drawing figcaption{text-transform:none;letter-spacing:0;font-family:Georgia,"Times New Roman",serif;font-size:.85rem;color:var(--muted);}
 .drawing img{border:1px solid var(--ink);}
-/* Rows by subject (Early Concepts): drawings share one height and fill the row, wrapping on narrow screens. */
+
 .drawing.row .strip{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;}
 .drawing.row .strip .cell{display:block;flex:none;}
 .drawing.row img{height:clamp(130px,32vw,210px);width:auto;max-width:100%;}
 .center{text-align:center;}
-/* Author email: small grey, like the byline. */
+
 p.center{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.04em;color:var(--muted);}
 p.center a{color:inherit;}
 
-/* Author page: contact lines and the note beneath them */
 .contacts{display:grid;grid-template-columns:auto auto;justify-content:start;max-width:260px;margin:0 auto;column-gap:10px;row-gap:0;text-align:left;
   font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.9rem;letter-spacing:.02em;color:var(--ink);line-height:1.4;}
 .contacts a{color:var(--link);}

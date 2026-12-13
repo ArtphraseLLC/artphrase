@@ -37,13 +37,6 @@
       <h1 class="page">Pictures</h1>
       <p class="empty">by the hand of the artist.</p>
 
-      <!-- SECTIONS build themselves from the image folders, newest (highest number) first.
-           gallery/backgrounds/bg01.jpg, bg02.jpg ...   -> Backgrounds
-           gallery/figures/fig01.jpg, fig02.jpg ...     -> Figures
-           gallery/concepts/con01.jpg, con02.jpg ...    -> Early Concepts
-           Any shape: panoramas, tall figures, anything. About 1600 pixels on the long side (up to about 3200 for ultrawide panoramas, so they hold up when opened full size); exiftool -all= first. Number without gaps.
-           A section stays hidden until its folder has an image.
-           Captions are optional: add a line to CAPTIONS below, e.g.  'bg01': 'The kitchen, Central Park West.'  -->
       <section class="gal" id="g-bg" hidden><h2 class="a">Backgrounds</h2><div class="feed"></div></section>
       <section class="gal" id="g-fig" hidden><h2 class="l">Figures</h2><div class="feed"></div></section>
       <section class="gal" id="g-con" hidden><h2 class="i">Early Concepts</h2><div class="feed"></div></section>
@@ -91,15 +84,11 @@
             var name = list[i].split('/').pop().replace('.jpg', '');
             var fig = document.createElement('figure'); fig.className = 'drawing';
             var img = document.createElement('img'); img.loading = 'lazy'; img.alt = ''; img.src = list[i];
-            fig.appendChild(img); /* no link: tapping does nothing; readers pinch to zoom */
-            if (CAPTIONS[name]) { var cap = document.createElement('figcaption'); cap.innerHTML = CAPTIONS[name]; fig.appendChild(cap); }
+            fig.appendChild(img);            if (CAPTIONS[name]) { var cap = document.createElement('figcaption'); cap.innerHTML = CAPTIONS[name]; fig.appendChild(cap); }
             feed.appendChild(fig);
           }
           sec.hidden = false;
         }
-        /* Early Concepts: one row per subject (images sharing a caption), all drawings one height,
-           drawings left to right in number order; the caption once under the row.
-           Row order is set by ROW_ORDER below. */
         function showRows(id, list) {
           if (!list.length) return;
           var sec = document.getElementById(id), feed = sec.querySelector('.feed');
@@ -109,7 +98,6 @@
             if (!groups[key]) { groups[key] = []; order.push(key); }
             groups[key].push(p);
           });
-          /* Row order: listed captions first, in this order; any other caption after them, newest first. */
           var ROW_ORDER = ['Jenni, early concept work', 'Rachel, early concept work', 'Donna, early concept work',
                            'Robert, early concept work', 'Cover concepts'];
           order.sort(function (a, b) {

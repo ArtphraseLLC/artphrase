@@ -35,10 +35,6 @@
     <main>
       <h1 class="page">AA Fraser</h1>
       <p class="empty">hand-drawer / mind-typist</p>
-      <!-- SELF-PORTRAIT: one shown at random from every por file in the "portraits" folder;
-           every 3 seconds it fades to white and changes. Needs two or more portraits to change.
-           Add portraits as portraits/por01.jpg, por02.jpg ... up to por999.jpg (any shape, 3:4 usual, about 540 x 720 pixels; exiftool -all= first).
-           GitHub finds them automatically when it publishes; nothing to count or edit. -->
       <figure class="portrait" id="portrait">
         <img src="portraits/por01.jpg" width="540" height="720" alt="" onerror="this.parentNode.style.display='none'">
       </figure>
@@ -46,8 +42,6 @@
       <script>var PORTRAITS = [{% for f in site.static_files %}{% if f.path contains '/portraits/por' and f.extname == '.jpg' %}"{{ f.path }}",{% endif %}{% endfor %}];</script>
       <script>
         function findLocal(prefix, done) {
-          /* Opened from the hard drive: GitHub has not listed the files, so count them by trying
-             prefix01.jpg, prefix02.jpg ... until one is missing. Numbers must have no gaps. */
           var found = [], n = 1;
           (function next() {
             if (n > 999) return done(found);
@@ -58,11 +52,9 @@
           })();
         }
         function cycleImages(imgs, pool, onChange) {
-          /* Every 3 seconds one image fades to white (0.2 s), changes, and fades back in (0.2 s). */
           if (pool.length <= imgs.length) return;
           var last = -1;
           function whenVisible(go) {
-            /* Wait while the tab is in the background, so no images load unseen. */
             if (!document.hidden) return go();
             document.addEventListener('visibilitychange', function on() {
               if (document.hidden) return;
@@ -80,8 +72,7 @@
             for (i = 0; i < pool.length; i++) if (shown.indexOf(pool[i]) < 0) choices.push(pool[i]);
             var next = choices[Math.floor(Math.random() * choices.length)];
             var pre = new Image();
-            pre.src = next; /* load during the hold */
-            setTimeout(function () { whenVisible(function () {
+            pre.src = next;            setTimeout(function () { whenVisible(function () {
               if (pre.complete && pre.naturalWidth) swap(); else { pre.onload = swap; pre.onerror = plan; }
             }); }, 3000);
             function swap() {
@@ -92,7 +83,6 @@
           }
           plan();
         }
-        /* One caption per portrait, by file name. A portrait with no caption here shows none. */
         var CAPTIONS = {
           'por01': 'self-portrait, ink&amp;pencil+paper, 2026'
         };

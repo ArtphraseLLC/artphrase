@@ -43,10 +43,6 @@
         </a>
       </div>
 
-      <!-- SCREENSHOTS: three shown at random from every srn file in the "screens" folder;
-           every 3 seconds one fades to white and changes. Needs four or more images to change.
-           Add 9:16 frames from Acts I-II as screens/srn01.jpg, srn02.jpg and so on (exiftool -all= first).
-           GitHub finds them automatically when it publishes; nothing to count or edit. -->
       <div class="screens" id="screens">
         <figure><img src="screens/srn01.jpg" width="1080" height="1920" alt="frame" onerror="this.parentNode.style.display='none'"></figure>
         <figure><img src="screens/srn02.jpg" width="1080" height="1920" alt="frame" onerror="this.parentNode.style.display='none'"></figure>
@@ -55,8 +51,6 @@
       <script>var SHOTS = [{% for f in site.static_files %}{% if f.path contains '/screens/srn' and f.extname == '.jpg' %}"{{ f.path }}",{% endif %}{% endfor %}];</script>
       <script>
         function findLocal(prefix, done) {
-          /* Opened from the hard drive: GitHub has not listed the files, so count them by trying
-             prefix01.jpg, prefix02.jpg ... until one is missing. Numbers must have no gaps. */
           var found = [], n = 1;
           (function next() {
             if (n > 999) return done(found);
@@ -67,11 +61,9 @@
           })();
         }
         function cycleImages(imgs, pool) {
-          /* Every 3 seconds one image fades to white (0.2 s), changes, and fades back in (0.2 s). */
           if (pool.length <= imgs.length) return;
           var last = -1;
           function whenVisible(go) {
-            /* Wait while the tab is in the background, so no images load unseen. */
             if (!document.hidden) return go();
             document.addEventListener('visibilitychange', function on() {
               if (document.hidden) return;
@@ -89,8 +81,7 @@
             for (i = 0; i < pool.length; i++) if (shown.indexOf(pool[i]) < 0) choices.push(pool[i]);
             var next = choices[Math.floor(Math.random() * choices.length)];
             var pre = new Image();
-            pre.src = next; /* load during the hold */
-            setTimeout(function () { whenVisible(function () {
+            pre.src = next;            setTimeout(function () { whenVisible(function () {
               if (pre.complete && pre.naturalWidth) swap(); else { pre.onload = swap; pre.onerror = plan; }
             }); }, 3000);
             function swap() {
@@ -132,7 +123,6 @@
         <tr class="later"><td><span class="act">Act&nbsp;V</span></td><td class="dash">-</td><td>to follow</td></tr>
       </table>
       <script>
-        /* Make the space after each hyphen equal the space between "Act V" and its hyphen. */
         (function () {
           function fit() {
             var box = document.getElementById('acts');
@@ -147,7 +137,6 @@
         })();
       </script>
 
-      <!-- EMAIL SIGN-UP (Buttondown, username aafraser) -->
       <section class="signup">
         <h2 class="v">Announcements</h2>
         <p>Sign up for the occasional new-content notification from the author. Your info will not be shared or sold. Unsubscribe any time.</p>
